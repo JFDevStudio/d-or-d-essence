@@ -1,0 +1,320 @@
+/* css/main.css */
+
+/* 1. VARIABLES GLOBALES: Paleta de colores Premium */
+:root {
+  --color-bg-dark: #0a0a0a;       /* Negro mate lujoso */
+  --color-bg-light: #ffffff;      /* Blanco puro para el catálogo */
+  --color-gold: #d4af37;          /* Dorado premium para acentos y logos */
+  --color-gold-hover: #aa882c;    /* Dorado oscuro para efectos de cursor */
+  --color-text-dark: #1a1a1a;     /* Gris casi negro para textos legibles */
+  --color-text-light: #ffffff;    /* Blanco para textos sobre fondos oscuros */
+  --color-text-muted: #777777;    /* Gris para subtítulos y marcas */
+  --font-main: 'Arial', sans-serif; /* Tipografía limpia y moderna */
+  --transition-smooth: all 0.3s ease;
+  --max-width: 1200px;
+}
+
+/* 2. RESETS Y ESTILOS BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 3. NAVBAR: Barra de navegación fija y elegante */
+.main-header {
+  background-color: var(--color-bg-dark);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 15px 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--color-gold);
+  font-weight: 300;
+  margin-left: 5px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--color-gold);
+}
+
+.header-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-light);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.action-btn:hover {
+  color: var(--color-gold);
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--color-gold);
+  color: var(--color-bg-dark);
+  font-size: 11px;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 4. HERO SECTION: Aquí es donde usamos tu banner-bg.jpg 🖼️ */
+.hero-section {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  /* Buscamos la imagen en tu carpeta local de assets */
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/images/banner-bg.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-text-light);
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  color: var(--color-gold);
+  font-size: 18px;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.hero-description {
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto 30px auto;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Botones universales */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-gold);
+  color: var(--color-bg-dark);
+  text-decoration: none;
+  padding: 12px 30px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-gold-hover);
+  color: var(--color-text-light);
+}
+
+/* Botón flotante de WhatsApp estilo la referencia */
+.whatsapp-badge {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--color-gold);
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.whatsapp-badge a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.whatsapp-badge img {
+  width: 35px;
+  height: 35px;
+}
+
+.whatsapp-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.whatsapp-text span {
+  color: var(--color-text-light);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.whatsapp-text strong {
+  color: #25d366; /* Verde característico de WhatsApp */
+  font-size: 16px;
+}
+
+/* 5. FOOTER: Estilos de pie de página premium */
+.main-footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  padding: 60px 0 20px 0;
+  margin-top: 8px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-about .logo {
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.footer-about p {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+}
+
+.footer-links h4, .footer-info h4 {
+  color: var(--color-gold);
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.footer-links ul {
+  list-style: none;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+
+.footer-links ul li a:hover {
+  color: var(--color-gold);
+  padding-left: 5px;
+}
+
+.footer-info p {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 40px;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* 6. DISEÑO RESPONSIVO (MOBILE-FIRST ADAPTATIONS) */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none; /* En fases de interacción crearemos un menú hamburguesa móvil */
+  }
+  
+  .hero-content h1 {
+    font-size: 32px;
+  }
+  
+  .hero-subtitle {
+    font-size: 14px;
+  }
+  
+  .whatsapp-badge {
+    position: static;
+    margin: 20px auto 0 auto;
+    display: inline-block;
+  }
+}

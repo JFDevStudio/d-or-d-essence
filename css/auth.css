@@ -1,0 +1,161 @@
+/* css/auth.css */
+
+/* ==========================================================================
+   1. CONTENEDOR VENTANA MODAL (FLOTANTE)
+   ========================================================================== */
+.auth-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color-bg-light);
+  z-index: 1200;
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Estado activo: cuando JS le inyecte la clase 'open' */
+.auth-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.auth-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.auth-modal-header h3 {
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: serif;
+}
+
+/* ==========================================================================
+   2. DISEÑO DE FORMULARIOS E INPUTS
+   ========================================================================== */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+  color: var(--color-text-dark);
+}
+
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--color-text-dark);
+  background-color: #fafafa;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--color-gold);
+  background-color: var(--color-bg-light);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* Fila doble para inputs pequeños (ej: Ciudad y Provincia) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* ==========================================================================
+   3. BOTONES Y ENLACES DE INTERCAMBIO
+   ========================================================================== */
+.btn-auth-submit {
+  width: 100%;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  border: none;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: var(--transition-smooth);
+}
+
+.btn-auth-submit:hover {
+  background-color: var(--color-gold);
+  color: var(--color-bg-dark);
+}
+
+.auth-switch-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 15px;
+}
+
+.auth-switch-text button {
+  background: none;
+  border: none;
+  color: var(--color-gold);
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0 5px;
+}
+
+.auth-switch-text button:hover {
+  color: var(--color-gold-hover);
+}
+
+/* Mensajes de error o validación */
+.auth-error-msg {
+  background-color: #fdf2f2;
+  color: #ec4899;
+  border: 1px solid #fbcfe8;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: none; /* Se activa con JS */
+}
+
+/* ==========================================================================
+   4. ADAPTACIÓN PARA DISPOSITIVOS MÓVILES
+   ========================================================================== */
+@media (max-width: 480px) {
+  .auth-modal {
+    width: 90%;
+    padding: 20px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

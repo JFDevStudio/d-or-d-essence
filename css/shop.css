@@ -1,0 +1,526 @@
+/* css/shop.css */
+
+/* ==========================================================================
+   1. SECCIÓN CATÁLOGO Y CONTROLES
+   ========================================================================== */
+.catalog-section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-family: serif; /* Un toque de elegancia clásica para los títulos */
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: 40px;
+}
+
+/* Contenedor de Filtros */
+.catalog-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 10px;
+  background-color: #f5f5f5;
+  padding: 6px;
+  border-radius: 30px;
+}
+
+.filter-btn {
+  background: none;
+  border: none;
+  padding: 8px 24px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--color-text-dark);
+  transition: var(--transition-smooth);
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+/* Contenedor del Buscador */
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  outline: none;
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+  border-color: var(--color-gold);
+}
+
+.search-box .material-icons-outlined {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   2. REJILLA DE PRODUCTOS (GRID RESPONSIVO)
+   ========================================================================== */
+.product-grid {
+  display: grid;
+  /* Esta línea hace la magia de acomodar las tarjetas solas en cualquier pantalla */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.loading-placeholder {
+  grid-column: 1 / -1;
+  padding: 40px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   3. TARJETAS DE PRODUCTOS (ESTILO PREMIUM)
+   ========================================================================== */
+.product-card {
+  background-color: var(--color-bg-light);
+  border: 1px solid #eeeeee;
+  border-radius: 4px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.product-card:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border-color: rgba(214, 175, 55, 0.3);
+}
+
+/* Badge de oferta */
+.offer-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #d9534f;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 2px;
+  z-index: 10;
+}
+
+.product-image-container {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.product-image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: var(--transition-smooth);
+}
+
+.product-card:hover .product-image-container img {
+  transform: scale(1.05);
+}
+
+.product-brand {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.product-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: var(--color-text-dark);
+  /* Truncar texto si el nombre es demasiado largo */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price-box {
+  margin-top: auto;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.price-regular {
+  color: var(--color-text-dark);
+}
+
+.price-offer {
+  color: #d9534f;
+}
+
+.price-old {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  margin-left: 8px;
+  font-weight: normal;
+}
+
+/* Botones de acción de la tarjeta */
+.product-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-details {
+  flex: 1;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  border: none;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-details:hover {
+  background-color: var(--color-gold);
+  color: var(--color-bg-dark);
+}
+
+.btn-fav {
+  background: none;
+  border: 1px solid #dddddd;
+  color: var(--color-text-muted);
+  padding: 0 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.btn-fav:hover, .btn-fav.active {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+/* ==========================================================================
+   4. CARRITO SIDEBAR (MENÚ DESLIZANTE LATERAL)
+   ========================================================================== */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background-color: var(--color-bg-light);
+  z-index: 1100;
+  box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  /* Lo mandamos fuera de la pantalla por defecto */
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Clase que inyectará JS para abrir el carrito */
+.cart-sidebar.open {
+  transform: translateX(0);
+}
+
+.cart-sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-sidebar-header h3 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-dark);
+}
+
+.close-btn:hover {
+  color: var(--color-gold);
+}
+
+/* Contenedor de productos dentro del carrito */
+.cart-items-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Footer fijo del Carrito */
+.cart-sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid #eeeeee;
+  background-color: #fafafa;
+}
+
+.cart-total-box {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+#cart-total-amount {
+  color: var(--color-text-dark);
+}
+
+.btn-checkout {
+  width: 100%;
+  background-color: var(--color-gold);
+  color: var(--color-bg-dark);
+  border: none;
+  padding: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-checkout:hover:not(.disabled) {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+.btn-checkout.disabled {
+  background-color: #dddddd;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+/* Fondo oscuro detrás del carrito activo */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1050;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.open {
+  display: block;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. DISEÑO RESPONSIVO (MOBILE ADAPTATIONS)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+  
+  .product-card {
+    padding: 10px;
+  }
+  
+  .product-image-container {
+    height: 140px;
+  }
+  
+  .product-title {
+    font-size: 13px;
+  }
+  
+  .cart-sidebar {
+    max-width: 100%;
+  }
+}
+
+/* css/shop.css - NUEVOS ESTILOS PARA UN CARRITO PREMIUM */
+
+/* Contenedor del item del carrito estilizado */
+.cart-item {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border-bottom: 1px solid #f2f2f2;
+  padding: 15px 0;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Selector de cantidades minimalista */
+.premium-qty-selector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.premium-qty-btn {
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.premium-qty-btn:hover {
+  background-color: #f5f5f5;
+  color: var(--color-gold);
+}
+
+.premium-qty-value {
+  font-size: 13px;
+  font-weight: bold;
+  width: 30px;
+  text-align: center;
+  color: var(--color-text-dark);
+}
+
+/* Boton quitar elegante */
+.btn-premium-remove {
+  background: none;
+  border: none;
+  color: #c94c4c;
+  cursor: pointer;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  margin-top: 4px;
+  opacity: 0.7;
+  transition: var(--transition-smooth);
+}
+
+.btn-premium-remove:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Tarjetita Flotante de Confirmacion (Popup Premium) */
+.premium-confirm-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  background-color: var(--color-bg-light);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  z-index: 2000;
+  width: 90%;
+  max-width: 340px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-confirm-box.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.confirm-box-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-confirm-yes {
+  flex: 1;
+  background-color: #c94c4c;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-confirm-no {
+  flex: 1;
+  background-color: #e0e0e0;
+  color: var(--color-text-dark);
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

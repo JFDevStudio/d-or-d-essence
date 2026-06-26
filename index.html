@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D or D Essence | Perfumería Premium</title>
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/shop.css">
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo">D or D<span>ESSENCE</span></a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#" class="nav-link active">Inicio</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#ofertas" class="nav-link">Ofertas</a>
+        <a href="#mis-pedidos" class="nav-link" id="nav-orders-link" style="display: none;">Mis Pedidos</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="search-btn" class="action-btn"><span class="material-icons-outlined">search</span></button>
+        <button id="auth-btn" class="action-btn"><span class="material-icons-outlined">person</span></button>
+        <button id="cart-btn" class="action-btn">
+          <span class="material-icons-outlined">shopping_bag</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>D or D ESSENCE</h1>
+      <p class="hero-subtitle">TU ESENCIA, TU ESTILO.</p>
+      <p class="hero-description">Descubre las mejores fragancias originales para cada ocasión.</p>
+      <a href="#catalogo" class="btn-primary">Ver Catálogo <span class="material-icons-outlined">arrow_forward</span></a>
+    </div>
+    <div class="whatsapp-badge">
+      <a href="https://wa.me/8098857179" target="_blank" rel="noopener noreferrer">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <div class="whatsapp-text">
+          <span>PEDIDOS POR WHATSAPP</span>
+          <strong>809-885-7179</strong>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <main class="container">
+    
+    <section id="catalogo" class="catalog-section">
+      <h2 class="section-title">Catálogo de Perfumes</h2>
+      <p class="section-subtitle">Elige tu favorito y haz tu pedido fácilmente.</p>
+      
+      <div class="catalog-controls">
+        <div class="search-box" id="search-box-container" style="display: none;">
+          <input type="text" id="search-input" placeholder="Buscar perfume o marca...">
+          <span class="material-icons-outlined">search</span>
+        </div>
+        
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-category="all">Todos</button>
+          <button class="filter-btn" data-category="hombre">Para Él</button>
+          <button class="filter-btn" data-category="mujer">Para Ella</button>
+          <button class="filter-btn" data-category="unisex">Unisex</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <div class="loading-placeholder">Cargando fragancias exclusivas...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-header">
+      <h3 id="modal-title">Iniciar Sesión</h3>
+      <button id="close-auth" class="close-btn"><span class="material-icons-outlined">close</span></button>
+    </div>
+    <div class="auth-error-msg" id="auth-error"></div>
+    <div id="auth-modal-body">
+      </div>
+  </div>
+
+  <div class="auth-modal" id="product-detail-modal" style="max-width: 550px;">
+    <div class="auth-modal-header" style="margin-bottom: 15px;">
+      <h3 id="detail-modal-title" style="font-family: serif; letter-spacing: 1px;">Detalles del Perfume</h3>
+      <button id="close-detail" class="close-btn"><span class="material-icons-outlined">close</span></button>
+    </div>
+    <div id="product-detail-body">
+      </div>
+  </div>
+
+  <!-- MODAL DE DIRECCION DE ENVIO SIMPLIFICADO -->
+  <div class="auth-modal" id="shipping-modal" style="max-width: 450px;">
+    <div class="auth-modal-header">
+      <h3 style="font-family: serif; letter-spacing: 1px;">Direccion de Entrega</h3>
+      <button id="close-shipping" class="close-btn"><span class="material-icons-outlined">close</span></button>
+    </div>
+    
+    <div class="auth-error-msg" id="shipping-error"></div>
+    
+    <form id="shipping-form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: bold; color: var(--color-text-dark); margin-bottom: 5px; display: block;">DIRECCION COMPLETA (CALLE, NUMERO, SECTOR)</label>
+        <input type="text" id="shipping-address-input" class="form-input" placeholder="Ej: Av. Winston Churchill #105, Piantini" required>
+      </div>
+      
+      <div class="form-group">
+        <label style="font-size: 12px; font-weight: bold; color: var(--color-text-dark); margin-bottom: 5px; display: block;">REFERENCIAS / NOTAS ADICIONALES (OPCIONAL)</label>
+        <textarea id="shipping-notes" class="form-input" placeholder="Ej: Apartamento 3B, llamar al llegar..." style="height: 80px; resize: none; padding: 10px; font-family: inherit;"></textarea>
+      </div>
+      
+      <button type="submit" id="btn-submit-shipping" class="btn-auth-submit" style="margin-top: 10px;">
+        Enviar Pedido a WhatsApp
+      </button>
+    </form>
+  </div>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h3>Tu Bolsa de Compra</h3>
+      <button id="close-cart" class="close-btn"><span class="material-icons-outlined">close</span></button>
+    </div>
+    <div class="cart-items-container" id="cart-items">
+      </div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total-box">
+        <span>Total:</span>
+        <span id="cart-total-amount">RD$ 0</span>
+      </div>
+      <button id="checkout-btn" class="btn-checkout disabled">Confirmar Pedido</button>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="logo">D or D<span>ESSENCE</span></a>
+        <p>Fragancias originales para personas que dejan huella.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#ofertas">Ofertas</a></li>
+        </ul>
+      </div>
+      <div class="footer-info">
+        <h4>Información</h4>
+        <p>Atención al cliente 24/7 disponible.</p>
+        <p><span class="material-icons-outlined">mail</span> info@doressence.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 D or D ESSENCE. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+  <!-- UN SOLO ARCHIVO MAESTRO DE INICIALIZACIÓN -->
+  <script type="module">
+    import { initNavbar } from "./js/components/navbar.js";
+    import { renderCatalog, initCatalogFilters } from "./js/components/productCard.js";
+    // 1. Importamos la inicialización del carrito visual
+    import { initCartDOM } from "./js/components/cartDOM.js";
+    import { initProductDetail } from "./js/components/productDetail.js";
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      initNavbar();
+      renderCatalog("all");
+      initCatalogFilters();
+      
+      // 2. Encendemos el motor visual del carrito
+      initCartDOM();
+      initProductDetail();
+    });
+  </script>
+
+  <div class="premium-confirm-box" id="custom-confirm-box">
+    <span class="material-icons-outlined" style="font-size: 36px; color: #c94c4c; margin-bottom: 10px;">delete_outline</span>
+    <h4 style="margin: 0 0 10px 0; font-family: serif; font-size: 18px;">¿Remover Fragancia?</h4>
+    <p style="margin: 0; font-size: 13px; color: var(--color-text-muted);" id="confirm-box-text">¿Seguro que deseas quitar este perfume de tu bolsa?</p>
+    <div class="confirm-box-buttons">
+      <button id="confirm-btn-no" class="btn-confirm-no">Cancelar</button>
+      <button id="confirm-btn-yes" class="btn-confirm-yes">Quitar</button>
+    </div>
+  </div>
+</body>
+</html>
