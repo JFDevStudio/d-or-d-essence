@@ -70,27 +70,22 @@ export async function createOrderInDB(userId, clientName, phone, address, notes,
 export function sendOrderToWhatsApp(clientName, phone, address, notes, cartItems, totalAmount) {
   const myWhatsAppNumber = "18098857179"; // Tu numero de pruebas con el '1' delante
   
-  // Construimos el mensaje usando bloques limpios, negritas (*) y emojis
-  let message = `🛍️ *¡NUEVO PEDIDO DESDE LA WEB!*\n\n`;
+  // Armamos el texto con emojis limpios y luego lo codificamos completo.
+  let message = `✨ *NUEVO PEDIDO PREMIUM* ✨\n\n`;
   message += `👤 *Cliente:* ${clientName}\n`;
   message += `📞 *Teléfono:* ${phone}\n`;
-  message += `📍 *Dirección de Envío:* ${address}\n`;
-  if (notes) message += `📝 *Nota:* ${notes}\n`;
-  
-  message += `\n----------------------------------\n`;
-  message += `🛒 *DETALLE DEL PEDIDO:*\n`;
+  message += `📍 *Dirección:* ${address}\n`;
+  if (notes) message += `📝 *Notas:* ${notes}\n`;
+  message += `\n🛍️ *PRODUCTOS:*\n`;
   
   cartItems.forEach(item => {
-    message += `• ${item.quantity}x ${item.name} (${item.brand}) - RD$ ${item.price.toLocaleString()}\n`;
+    message += `• ${item.name} (${item.quantity}x) - RD$ ${item.price.toLocaleString()}\n`;
   });
   
-  message += `----------------------------------\n`;
-  message += `💰 *TOTAL A PAGAR:* *RD$ ${totalAmount.toLocaleString()}*\n\n`;
-  message += `Muchas gracias por elegir *D or D Essence*. Quedo a la espera de su confirmación para coordinar el envío. ✨`;
+  message += `\n💰 *TOTAL A PAGAR:* RD$ ${totalAmount.toLocaleString()}\n\n`;
+  message += `¡Muchas gracias por elegir D or D Essence! 🌟`;
 
-  // Encodificamos el texto para que sea compatible con una URL segura
-  const encodedMessage = encodeURIComponent(message);
+  const secureMessage = encodeURIComponent(message);
   
-  // Retornamos el enlace universal de WhatsApp
-  return `https://wa.me/${myWhatsAppNumber}?text=${encodedMessage}`;
+  return `https://wa.me/${myWhatsAppNumber}?text=${secureMessage}`;
 }

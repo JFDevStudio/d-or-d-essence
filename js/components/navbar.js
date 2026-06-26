@@ -1,6 +1,7 @@
 // js/components/navbar.js
 
 import { loginUser, registerUser, logoutUser, getCurrentUser } from "../services/authService.js";
+import { supabase } from "../config/supabase.js";
 
 // Variables globales para controlar en qué pantalla está el usuario
 let currentView = "login"; // Valores: "login" o "register"
@@ -139,7 +140,8 @@ async function handleLogin(e) {
   const result = await loginUser(email, password);
   if (result.success) {
     currentUserSession = result.user;
-    updateNavbarUI(result.profile);
+    const profile = await getUserProfileRole(result.user.id);
+    updateNavbarUI(profile || result.profile);
     closeAuthModal();
   } else {
     showAuthError("Correo o contraseña incorrectos.");
@@ -206,13 +208,15 @@ async function checkUserSession() {
   const session = await getCurrentUser();
   if (session) {
     currentUserSession = session.user;
-    updateNavbarUI(session.profile);
+    const profile = await getUserProfileRole(session.user.id);
+    updateNavbarUI(profile || session.profile);
   }
 }
 
 function updateNavbarUI(profile) {
   const authBtn = document.getElementById("auth-btn");
   const ordersLink = document.getElementById("nav-orders-link");
+  const menuLinksContainer = document.getElementById("nav-menu");
   
   if (profile) {
     // Cambiamos el ícono por la palabra "Salir" o un ícono de logout para indicar que puede cerrar sesión
@@ -221,11 +225,44 @@ function updateNavbarUI(profile) {
     // Si el usuario está logueado, mostramos el link de sus pedidos
     ordersLink.style.display = "block";
     
-    // Si es administrador, le damos un aviso visual en la consola (en próximas fases crearemos el redireccionamiento)
-    if (profile.role === "admin") {
-      console.log("👑 Modo Administrador detectado.");
+    const currentAdminLink = document.getElementById("nav-admin-link");
+    if (currentAdminLink) currentAdminLink.remove();
+
+    if (profile.role === "admin" && menuLinksContainer) {
+      menuLinksContainer.insertAdjacentHTML("beforeend", `
+        <a href="admin.html" class="nav-admin-link" id="nav-admin-link" style="
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          color: #b392ac;
+          font-weight: bold;
+          text-decoration: none;
+          border: 1px solid #b392ac;
+          padding: 5px 12px;
+          border-radius: 20px;
+          font-size: 13px;
+          transition: all 0.3s;
+        ">
+          <span class="material-icons-outlined" style="font-size: 16px;">king_bed</span> Admin 👑
+        </a>
+      `);
     }
   }
+}
+
+async function getUserProfileRole(userId) {
+  const { data: profile, error } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", userId)
+    .single();
+
+  if (error) {
+    console.error("Error consultando el rol del usuario:", error.message);
+    return null;
+  }
+
+  return profile;
 }
 
 function showAuthError(message) {

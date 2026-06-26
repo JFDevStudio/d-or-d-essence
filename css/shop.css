@@ -370,10 +370,65 @@
 /* ==========================================================================
    5. DISEÑO RESPONSIVO (MOBILE ADAPTATIONS)
    ========================================================================== */
+@media (max-width: 768px) {
+  .catalog-section {
+    padding: 44px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .section-subtitle {
+    margin-bottom: 28px;
+  }
+
+  .catalog-controls {
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .filter-btn {
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .search-box {
+    max-width: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product-actions {
+    gap: 8px;
+  }
+
+  .btn-details {
+    min-height: 42px;
+    padding: 10px 8px;
+    letter-spacing: 0;
+  }
+}
+
 @media (max-width: 480px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
   
   .product-card {
@@ -390,6 +445,34 @@
   
   .cart-sidebar {
     max-width: 100%;
+  }
+
+  .cart-sidebar-header,
+  .cart-sidebar-footer,
+  .cart-items-container {
+    padding: 16px;
+  }
+
+  .cart-sidebar-header h3 {
+    font-size: 16px;
+  }
+
+  .cart-item {
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .premium-qty-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .premium-qty-value {
+    width: 28px;
+  }
+
+  .btn-premium-remove {
+    font-size: 11px;
   }
 }
 

@@ -150,12 +150,29 @@
    ========================================================================== */
 @media (max-width: 480px) {
   .auth-modal {
-    width: 90%;
+    width: calc(100% - 28px);
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
     padding: 20px;
+  }
+
+  .auth-modal-header {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .auth-modal-header h3 {
+    font-size: 17px;
+    line-height: 1.2;
   }
   
   .form-row {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .btn-auth-submit {
+    min-height: 46px;
+    letter-spacing: 0;
   }
 }

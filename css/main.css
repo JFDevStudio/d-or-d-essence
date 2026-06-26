@@ -300,21 +300,79 @@ body {
 
 /* 6. DISEÑO RESPONSIVO (MOBILE-FIRST ADAPTATIONS) */
 @media (max-width: 768px) {
+  .main-header {
+    padding: 12px 0;
+  }
+
+  .header-container {
+    gap: 14px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
   .nav-menu {
     display: none; /* En fases de interacción crearemos un menú hamburguesa móvil */
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-section {
+    min-height: 560px;
+    height: auto;
+    padding: 80px 18px 28px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
   }
   
   .hero-content h1 {
     font-size: 32px;
+    letter-spacing: 2px;
   }
   
   .hero-subtitle {
     font-size: 14px;
+    letter-spacing: 3px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
   }
   
   .whatsapp-badge {
     position: static;
-    margin: 20px auto 0 auto;
-    display: inline-block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .whatsapp-badge a {
+    justify-content: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 }
